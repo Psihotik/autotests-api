@@ -12,7 +12,7 @@ class GetExercisesQueryDict(TypedDict):
     courseId: str
 
 
-class CreateExerciseRequestDict(APIClient):
+class CreateExerciseRequestDict(TypedDict):
     """
     Описание структуры запроса на создание задания.
     """
@@ -25,7 +25,7 @@ class CreateExerciseRequestDict(APIClient):
     estimatedTime: str
 
 
-class UpdateCourseRequest(APIClient):
+class UpdateExerciseRequestDict(TypedDict):
     """
     Описание структуры запроса на обновление данных задания.
     """
@@ -39,7 +39,7 @@ class UpdateCourseRequest(APIClient):
 
 class ExercisesClient(APIClient):
     """
-    Клиент для работы с /api/v1/courses
+    Клиент для работы с /api/v1/exercises
     """
 
     def get_exercises_api(self, query: GetExercisesQueryDict) -> Response:
@@ -70,7 +70,7 @@ class ExercisesClient(APIClient):
         """
         return self.post('/api/v1/exercises', json=request)
 
-    def update_exercise_api(self, exercise_id: str, request: UpdateCourseRequest) -> Response:
+    def update_exercise_api(self, exercise_id: str, request: UpdateExerciseRequestDict) -> Response:
         """
         Метод обновления данных задания.
 
